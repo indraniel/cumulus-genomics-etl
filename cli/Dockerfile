@@ -1,6 +1,14 @@
 FROM ghcr.io/astral-sh/uv:0.13.9-python3.14-trixie-slim
 
-RUN apt-get update && apt-get install -y --no-install-recommends gcc \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    rsync \
+    tabix \
+    bcftools \
+    less \
+    libpq-dev \
+    make \
+    libc6-dev \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -15,5 +23,6 @@ COPY cli/ ./cli/
 
 ENV PYTHONPATH=/app
 
-ENTRYPOINT ["python", "-m", "cli"]
-CMD ["--help"]
+#ENTRYPOINT ["python", "-m", "cli"]
+#CMD ["--help"]
+CMD ["python", "-m", "cli", "--help"]
